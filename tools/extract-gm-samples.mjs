@@ -5,8 +5,7 @@
 //
 //   node tools/extract-gm-samples.mjs
 //
-// UNTESTED: adapted from the Android script, which takes the Ogg versions. Downloads from the network,
-// so ask the author first. MP3 adds leading silence that the app should trim.
+// Downloads from the network, so ask the author first. The app trims the leading silence MP3 adds.
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";

@@ -1,10 +1,10 @@
 # Architecture
 
-The music logic and sequencer (`JazzCore`), the main screen and piano playback exist.
+The music logic and sequencer (`JazzCore`), the main screen, intro, About and playback of all 17 instruments exist.
 
 ## What exists: `JazzCore`
 
-A local Swift package with no UI or audio framework dependencies. Its tests run on the Mac with
+A local Swift package with no UI dependencies (it uses AVFoundation only to decode MP3). Its tests run on the Mac with
 `swift test --package-path JazzCore` and read the app's `scales.json` and the fixtures in place.
 
 ```mermaid
@@ -46,7 +46,9 @@ classDiagram
 | `Sequence.swift` | Interval patterns and `sequenceForChart` |
 | `Swing.swift` | Swing feels, eighth-note timing and velocity |
 | `ScaleGroups.swift` | Scale families |
+| `Instruments.swift` | The 17 instruments |
 | `SampleBank.swift` | Instrument recordings in fixed memory |
+| `SampleDecoding.swift` | MP3 decoding, silence handling, loudness matching |
 | `Sequencer.swift` | Note scheduling and mixing for one run of Play; queue of notes to highlight |
 | `CAtomics` (C) | Atomics for sharing values with the audio thread (Swift's need iOS 18) |
 
@@ -55,7 +57,8 @@ classDiagram
 ```mermaid
 flowchart LR
     json[("scales.json")] --> app["JazzScalesApp<br>loads the data"]
-    app --> view["ContentView<br>controls, saved settings, theme"]
+    app --> intro["IntroGate<br>splash, terms"]
+    intro --> view["ContentView<br>controls, saved settings, theme"]
     view -- "chart and pattern" --> core["JazzCore<br>sequenceForChart"]
     core -- "phrase" --> view
     view -- "spelled notes and labels" --> staff["StaffView<br>Canvas and Bravura"]
@@ -65,7 +68,7 @@ The Xcode project is generated from `project.yml`. Choices are saved with `@AppS
 
 ## Playback
 
-`Player` (main actor) owns `AVAudioEngine`. Each Play makes a new `Sequencer` and `AVAudioSourceNode`.
+`Player` (main actor) owns `AVAudioEngine`. It keeps the two most recently used instruments in memory. Each Play makes a new `Sequencer` and `AVAudioSourceNode`.
 
 ```mermaid
 sequenceDiagram
@@ -95,6 +98,7 @@ stateDiagram-v2
     [*] --> loading
     loading --> stopped
     loading --> failed
+    stopped --> loading: new instrument
     stopped --> playing: Play
     playing --> paused: Pause, interruption, background
     paused --> playing: Resume

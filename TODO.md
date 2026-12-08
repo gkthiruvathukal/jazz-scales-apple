@@ -19,7 +19,7 @@ Order and reasoning are in [docs/PLAN.md](docs/PLAN.md). Parity target: Android 
 - [x] Key, scale (grouped) and interval pattern controls
 - [x] Notation: one or two staff lines (default two), step/degree labels
 - [x] Tempo 40–240 (default 96), Loop (default on), Play / Pause / Resume, Stop
-- [ ] Sound (instrument, octave −3 to +3), Feel and Notation controls
+- [x] Sound (instrument, octave −3 to +3), Feel and Notation controls
 - [x] Theme: System / Light / Dark
 - [x] Saved settings
 
@@ -27,18 +27,19 @@ Order and reasoning are in [docs/PLAN.md](docs/PLAN.md). Parity target: Android 
 - [x] Mixer and sequencer on `AVAudioEngine`; note release; pause fade
 - [x] Highlight timed to the audio output
 - [x] Grand Piano (Splendid)
-- [ ] The other 16 instruments, including Acoustic Grand Piano
+- [x] The other 16 instruments, including Acoustic Grand Piano
 - [x] Loading progress, with Play unavailable until ready
 - [x] Interruptions and backgrounding
 
 - [ ] Judge sound, timing and highlight by ear on the iPhone; test interruptions there
 
 ## App
-- [ ] Splash and developer-preview terms
-- [ ] About (see the plan about support links)
-- [ ] App icon from the ii–V–I logo (`design/logo.png` is 512×512; iOS needs 1024×1024)
-- [ ] README with screenshots and overview diagram; models in `docs/ARCHITECTURE.md`
+- [x] Splash and developer-preview terms
+- [x] About (see the plan about support links)
+- [x] App icon from the ii–V–I logo (`design/logo.png` is 512×512; iOS needs 1024×1024)
+- [x] README with screenshots and overview diagram; models in `docs/ARCHITECTURE.md`
 - [ ] Accessibility (VoiceOver, Dynamic Type); iPad and landscape
 
 ## Later
+- [ ] Before the App Store: review the support links, the preview wording and a final app icon
 - [ ] Apple Developer Program or fee waiver, then TestFlight

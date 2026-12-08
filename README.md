@@ -4,7 +4,7 @@ A native iOS app for practicing jazz scales, written in Swift and SwiftUI. It is
 [Jazz Scales for Android](https://github.com/gkthiruvathukal/jazz-scales-android) and the
 [web app](https://jazz-scales.gkt.sh/).
 
-> **Status: early development.** Scales show as notation and play on the Grand Piano. The other instruments, intro and About are not built. See [docs/PLAN.md](docs/PLAN.md) and
+> **Status: early development.** The Android app's features are in place. Checked mostly in the Simulator; not yet run on an iPhone. See [docs/PLAN.md](docs/PLAN.md) and
 > [TODO.md](TODO.md).
 
 | Two staff lines, light | One staff line, dark |
@@ -13,11 +13,25 @@ A native iOS app for practicing jazz scales, written in Swift and SwiftUI. It is
 
 <img src="docs/screenshots/playing.png" width="300" alt="Playback with the current note highlighted">
 
+## What it does
+
+- 26 scales in 14 keys, grouped by family, with the matching chord symbol.
+- Notation on one or two staff lines, with Auto, Sharps or Flats.
+- 17 instruments, all bundled, with an octave control from -3 to +3.
+- Seven interval patterns and six swing feels, tempo 40 to 240 BPM.
+- Splash, developer-preview terms (asked once), About, and System, Light or Dark theme.
+- Settings are remembered.
+
+| Splash | Terms | Another instrument | About |
+| --- | --- | --- | --- |
+| <img src="docs/screenshots/splash.png" width="200" alt="Splash"> | <img src="docs/screenshots/terms.png" width="200" alt="Developer preview terms"> | <img src="docs/screenshots/instrument.png" width="200" alt="Upright bass playing"> | <img src="docs/screenshots/about.png" width="200" alt="About"> |
+
 ## How it behaves
 
 - Play, Pause/Resume and Stop. The note you hear is highlighted.
 - Tempo, loop, feel, accent and octave can change while playing.
-- Changing key, scale or interval pattern stops playback.
+- Changing key, scale, interval pattern or instrument stops playback.
+- Picking an instrument shows a progress bar while it is unpacked and sets a suitable octave.
 - A call, unplugging headphones or leaving the app pauses it.
 
 ## Build

@@ -8,9 +8,12 @@ public final class SampleBank: @unchecked Sendable {
     }
 
     let samples: UnsafeMutableBufferPointer<Sample>
+    /// Evens out the loudness between instruments.
+    public let gain: Float
 
     /// `recordings`: 44.1 kHz mono 16-bit samples, keyed by the MIDI note they were recorded at.
-    public init(recordings: [Int: [Int16]]) {
+    public init(recordings: [Int: [Int16]], gain: Float = 1) {
+        self.gain = gain
         let list = recordings.sorted { $0.key < $1.key }.map { midi, pcm in
             let data = UnsafeMutableBufferPointer<Int16>.allocate(capacity: pcm.count)
             _ = data.initialize(from: pcm)

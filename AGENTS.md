@@ -6,10 +6,11 @@ original.
 
 ## Resume here (state as of 2026-12-07)
 
-**Built:** `JazzCore` with tests, the main screen, and Grand Piano playback with highlight, checked in
-the Simulator. Sound has not been judged by ear, and nothing has run on a phone. No GitHub repository.
-Debug builds accept `-autoplay`. Launch arguments such as `-key Db` override saved settings, so relaunch
-without them before handing the app to the author. Xcode 27 shows simulators in Device Hub.
+**Built:** all of Android v0.1.1's features, checked mostly in the Simulator. The author liked the piano
+there. Not yet run on a phone; no GitHub repository or CI (About links to the future repository). The
+author wants a working app before any thought about donation links and App Review.
+Debug builds accept `-autoplay` and `-about`. Launch arguments such as `-key Db` override saved settings,
+so relaunch without them before handing the app to the author. Xcode 27 shows simulators in Device Hub.
 
 **When the author says "resume":**
 
@@ -18,8 +19,7 @@ without them before handing the app to the author. Xcode 27 shows simulators in 
    environment notes below may be out of date.
 3. Say briefly where things stand, and ask the plan's open questions that are still unanswered, in plain
    language. Record the answers in the plan.
-4. Next piece of work: the author's feedback on the sound, then the other 16 instruments (a download:
-   ask first).
+4. Next piece of work: the author's testing, then running on their iPhone.
 
 **Keep this section current** at the end of each working session, so the next one can pick up from it.
 
@@ -62,5 +62,5 @@ These come from the Android project.
   the data or `sequence.ts` changes. The Swift port must match them note for note.
 - `JazzScales/Resources/piano/<midi>.pcm` is the Splendid Grand Piano, raw 44.1 kHz mono 16-bit
   little-endian, the same files as Android.
-- The other 16 instruments are **not here yet**; see the plan.
+- `JazzScales/Resources/instruments/<id>/<midi>.mp3` come from `tools/extract-gm-samples.mjs`.
 - `design/logo.png` is the ii–V–I logo, for the app icon and splash (a placeholder on Android too).

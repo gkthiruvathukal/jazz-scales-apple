@@ -30,6 +30,8 @@ struct ContentView: View {
     @AppStorage("accent") private var accent = 20.0
     @AppStorage("downbeat") private var downbeat = 100.0
     @AppStorage("octave") private var octave = 0
+    @AppStorage("instrument") private var instrumentID = Instrument.pianoID
+    @State private var showAbout = false
     @State private var player = Player()
     @State private var tab = Tab.sound
     @Environment(\.scenePhase) private var scenePhase
@@ -45,6 +47,7 @@ struct ContentView: View {
             bpm: Int(bpm), loop: loop, swingRatio: feel.ratio, accent: Int(accent), downbeat: Int(downbeat),
             transpose: octave * 12)
     }
+    private var instrument: Instrument { Instrument.all.first { $0.id == instrumentID } ?? Instrument.all[0] }
     private var patternIndex: Int { IntervalPattern.all.firstIndex { $0.id == patternID } ?? 0 }
 
     var body: some View {
@@ -117,6 +120,9 @@ struct ContentView: View {
             .navigationTitle(chart?.prettyChord ?? "Jazz Scales")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("About") { showAbout = true }
+                }
                 ToolbarItem(placement: .topBarLeading) {
                     Menu {
                         Picker("Theme", selection: $theme) {
@@ -129,10 +135,14 @@ struct ContentView: View {
             }
         }
         .onChange(of: theme, initial: true) { applyTheme() }
-        .task {
-            await player.load()
+        .sheet(isPresented: $showAbout) { AboutView() }
+        // Picking an instrument sets a suitable octave for it, which can then be adjusted.
+        .onChange(of: instrumentID) { octave = instrument.octave }
+        .task(id: instrumentID) {
+            await player.load(instrument)
             #if DEBUG
             if ProcessInfo.processInfo.arguments.contains("-autoplay") { playOrPause() }
+            if ProcessInfo.processInfo.arguments.contains("-about") { showAbout = true }
             #endif
         }
         .onChange(of: settings, initial: true) { player.settings = settings }
@@ -186,7 +196,18 @@ struct ContentView: View {
     }
 
     @ViewBuilder private var soundControls: some View {
-        LabeledContent("Instrument", value: "Grand Piano (Splendid)")
+        LabeledContent("Instrument") {
+            Picker("Instrument", selection: $instrumentID) {
+                ForEach(Instrument.groups, id: \.self) { group in
+                    Section(group) {
+                        ForEach(Instrument.all.filter { $0.group == group }) { Text($0.label).tag($0.id) }
+                    }
+                }
+            }
+        }
+        if player.state == .loading {
+            ProgressView(value: player.loadProgress).accessibilityLabel("Loading the instrument")
+        }
         Stepper("Octave: \(octave > 0 ? "+" : "")\(octave)", value: $octave, in: -3...3)
     }
 

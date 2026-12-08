@@ -21,6 +21,9 @@ targets:
         buildPhase: resources
       - path: JazzScales/Resources/piano
         type: folder
+      - path: JazzScales/Resources/instruments
+        type: folder
+      - path: JazzScales/Resources/Assets.xcassets
     dependencies:
       - package: JazzCore
     info:
@@ -37,4 +40,5 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: org.gkt.jazzscales
         SWIFT_VERSION: "6.0"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         TARGETED_DEVICE_FAMILY: "1,2"

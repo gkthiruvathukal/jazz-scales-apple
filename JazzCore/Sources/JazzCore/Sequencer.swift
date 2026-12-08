@@ -187,7 +187,7 @@ public final class Sequencer: @unchecked Sendable {
         voices[nextVoice] = Voice(
             data: sample.data,
             rate: pow(2, Double(midi - sample.midi) / 12),
-            gain: 0.6 * Float(velocity) / Float(baseVelocity),
+            gain: 0.6 * Float(velocity) / Float(baseVelocity) * bank.gain,
             delay: offset,
             gate: releaseFrames == nil ? Int.max : length,
             release: releaseFrames ?? 1,

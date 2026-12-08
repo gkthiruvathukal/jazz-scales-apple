@@ -14,33 +14,66 @@ final class Player {
     private(set) var state = PlaybackState.loading
     /// The note being heard now, for the highlight.
     private(set) var playingIndex: Int?
+    /// Fraction of the chosen instrument decoded so far.
+    private(set) var loadProgress = 0.0
     var settings = PlaybackSettings() {
         didSet { sequencer?.apply(settings) }
     }
 
     @ObservationIgnored private let engine = AVAudioEngine()
-    @ObservationIgnored private var bank: SampleBank?
+    @ObservationIgnored private var instrument: Instrument?
+    @ObservationIgnored private var recent: [(id: String, bank: SampleBank)] = []
     @ObservationIgnored private var sequencer: Sequencer?
     @ObservationIgnored private var node: AVAudioSourceNode?
     @ObservationIgnored private var ticker: Task<Void, Never>?
     @ObservationIgnored private var observers: [Task<Void, Never>] = []
 
-    func load() async {
-        guard bank == nil else { return }
+    /// Makes `instrument` ready to play, keeping the two most recently used in memory.
+    func load(_ instrument: Instrument) async {
         observeAudioSession()
-        let directory = Bundle.main.resourceURL!.appending(path: "piano")
-        do {
-            bank = try await Task.detached { try SampleBank.loadPCM(directory: directory) }.value
+        stop()
+        self.instrument = instrument
+        if let index = recent.firstIndex(where: { $0.id == instrument.id }) {
+            recent.append(recent.remove(at: index))
             state = .stopped
-        } catch {
-            state = .failed("The piano sound could not be loaded.")
+            return
+        }
+        state = .loading
+        loadProgress = 0
+        let directory = Bundle.main.resourceURL!
+            .appending(path: instrument.isPiano ? "piano" : "instruments/\(instrument.id)")
+        let (progress, report) = AsyncStream.makeStream(of: Double.self)
+        let work = Task.detached {
+            defer { report.finish() }
+            return try instrument.isPiano
+                ? SampleBank.loadPCM(directory: directory)
+                : SampleBank.loadMP3(directory: directory) { report.yield($0) }
+        }
+        // Cancelled when another instrument is picked before this one is ready.
+        await withTaskCancellationHandler {
+            for await fraction in progress where !Task.isCancelled { loadProgress = fraction }
+        } onCancel: {
+            work.cancel()
+        }
+        let result = await work.result
+        guard !Task.isCancelled else { return }
+        switch result {
+        case .success(let bank) where !bank.isEmpty:
+            recent.append((instrument.id, bank))
+            if recent.count > 2 { recent.removeFirst() }
+            state = .stopped
+        default:
+            state = .failed("\(instrument.label) could not be loaded.")
         }
     }
 
     func play(_ midiNotes: [Int]) {
-        guard let bank else { return }
+        guard state != .loading, let instrument,
+            let bank = recent.first(where: { $0.id == instrument.id })?.bank
+        else { return }
         stop()
-        let sequencer = Sequencer(notes: midiNotes, bank: bank, settings: settings)
+        let sequencer = Sequencer(
+            notes: midiNotes, bank: bank, releaseSeconds: instrument.releaseSeconds, settings: settings)
         let node = makeSourceNode(sequencer)
         engine.attach(node)
         engine.connect(node, to: engine.mainMixerNode, format: node.outputFormat(forBus: 0))
@@ -108,6 +141,7 @@ final class Player {
 
     /// Calls and other apps taking the sound, and headphones being unplugged, pause playback.
     private func observeAudioSession() {
+        guard observers.isEmpty else { return }
         let center = NotificationCenter.default
         observers = [
             Task { [weak self] in

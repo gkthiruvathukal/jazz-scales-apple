@@ -10,6 +10,8 @@ struct JazzScalesApp: App {
     }()
 
     var body: some Scene {
-        WindowGroup { ContentView(data: data) }
+        WindowGroup {
+            IntroGate { ContentView(data: data) }
+        }
     }
 }

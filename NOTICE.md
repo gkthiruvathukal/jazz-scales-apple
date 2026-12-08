@@ -21,3 +21,10 @@ Source: https://github.com/sfzinstruments/SplendidGrandPiano
 
 `JazzScales/Resources/scales.json` is exported from the jazz-patterns project
 (https://github.com/gkthiruvathukal/jazz-patterns, MIT License, same author).
+
+## FluidR3_GM instrument samples — Creative Commons Attribution 3.0
+
+`JazzScales/Resources/instruments/*/*.mp3` are samples from the FluidR3_GM soundfont by Frank Wen,
+as pre-rendered by https://github.com/gleitz/midi-js-soundfonts. A sparse set of notes was extracted;
+the app trims leading silence and adjusts loudness when playing them.
+License: https://creativecommons.org/licenses/by/3.0/
