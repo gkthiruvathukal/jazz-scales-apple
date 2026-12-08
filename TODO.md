@@ -33,7 +33,7 @@ Order and reasoning are in [docs/PLAN.md](docs/PLAN.md). Parity target: Android 
 ## App
 - [ ] Splash and developer-preview terms
 - [ ] About (see the plan about support links)
-- [ ] App icon (the ii–V–I logo)
+- [ ] App icon from the ii–V–I logo (`design/logo.png` is 512×512; iOS needs 1024×1024)
 - [ ] README with screenshots and overview diagram; models in `docs/ARCHITECTURE.md`
 - [ ] Accessibility (VoiceOver, Dynamic Type); iPad and landscape
 
