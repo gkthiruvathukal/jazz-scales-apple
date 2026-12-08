@@ -1,7 +1,7 @@
 # AGENTS.md — Jazz Scales (iOS)
 
-Native iOS version of Jazz Scales, written in **Swift and SwiftUI**. The Android app in
-`../jazz-scales-android` is the working reference; the web app in `../jazz-patterns/projects/web` is the
+Native iOS version of Jazz Scales, written in **Swift and SwiftUI**. A snapshot of the Android app in
+`reference/android/` is the working reference; the web app in `../jazz-patterns/projects/web` is the
 original.
 
 ## Resume here (state as of 2026-12-07)
@@ -26,6 +26,7 @@ project, no Swift code, and no GitHub repository.
 
 These come from the Android project.
 
+- Android and iOS are worked on in separate sessions. Don't change `../jazz-scales-android` from here.
 - **No `Co-Authored-By` or any Claude attribution** in commits, PR bodies or files. Write plain commit
   messages.
 - Make each fix its own clear commit. Once there is a remote, pushing requested work to `main` is fine.
@@ -62,3 +63,4 @@ These come from the Android project.
 - `JazzScales/Resources/piano/<midi>.pcm` is the Splendid Grand Piano, raw 44.1 kHz mono 16-bit
   little-endian, the same files as Android.
 - The other 16 instruments are **not here yet**; see the plan.
+- `design/logo.png` is the ii–V–I logo, for the app icon and splash (a placeholder on Android too).
