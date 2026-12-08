@@ -6,9 +6,9 @@ original.
 
 ## Resume here (state as of 2026-12-07)
 
-**Built:** the `JazzCore` Swift package (data loading, `sequenceForChart`, swing, scale families), with
-all tests passing, including the 2,548 fixture cases. There is no Xcode project, app code or GitHub
-repository.
+**Built:** `JazzCore` (tests pass, including the 2,548 fixture cases) and a notation screen with key,
+scale, pattern, accidentals, staff lines and theme, checked in the Simulator. No audio, no GitHub
+repository, not yet run on a phone.
 
 **When the author says "resume":**
 
@@ -17,8 +17,7 @@ repository.
    environment notes below may be out of date.
 3. Say briefly where things stand, and ask the plan's open questions that are still unanswered, in plain
    language. Record the answers in the plan.
-4. Next piece of work: the Xcode project and the notation screen. This needs the answers about the
-   proposals, XcodeGen and a Simulator runtime.
+4. Next piece of work: audio with the Grand Piano (Splendid), and the playback controls.
 
 **Keep this section current** at the end of each working session, so the next one can pick up from it.
 
@@ -49,9 +48,8 @@ These come from the Android project.
 ## Environment (checked 2026-12-07)
 
 - macOS 26.7.2, Apple Silicon. Xcode 27.2, Swift 6.4.2.
-- **No iOS Simulator runtime is installed** (`xcrun simctl list runtimes` is empty). Installing one is a
-  download of several GB (Xcode → Settings → Components); ask first.
-- `xcodegen` and `swiftformat` are not installed. `node`, `ffmpeg` and `magick` are (Homebrew).
+- iOS 27.2 Simulator runtime installed. No iOS 17 runtime, so iOS 17 behavior is untested.
+- `xcodegen`, `node`, `ffmpeg` and `magick` are installed (Homebrew); `swiftformat` is not.
 
 ## Data and assets
 

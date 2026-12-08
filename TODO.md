@@ -3,10 +3,10 @@
 Order and reasoning are in [docs/PLAN.md](docs/PLAN.md). Parity target: Android v0.1.1.
 
 ## Setup
-- [ ] Answer the open questions in the plan
-- [ ] Install an iOS Simulator runtime
+- [x] Answer the open questions in the plan
+- [x] Install an iOS Simulator runtime
 - [x] `JazzCore` Swift package
-- [ ] Xcode project
+- [x] Xcode project
 - [ ] Create the GitHub repository (with the author's OK) and CI
 
 ## Music logic
@@ -16,11 +16,11 @@ Order and reasoning are in [docs/PLAN.md](docs/PLAN.md). Parity target: Android 
 - [x] Scale families, chord symbol display, accidentals (Auto / Sharps / Flats)
 
 ## Screen
-- [ ] Key, scale (grouped) and interval pattern controls
-- [ ] Notation: one or two staff lines (default two), step/degree labels
+- [x] Key, scale (grouped) and interval pattern controls
+- [x] Notation: one or two staff lines (default two), step/degree labels
 - [ ] Tempo 40–240 (default 96), Loop (default on), Play / Pause / Resume, Stop
 - [ ] Sound (instrument, octave −3 to +3), Feel and Notation controls
-- [ ] Theme: System / Light / Dark
+- [x] Theme: System / Light / Dark
 - [ ] Saved settings
 
 ## Audio

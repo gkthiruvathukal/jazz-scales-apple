@@ -4,12 +4,27 @@ A native iOS app for practicing jazz scales, written in Swift and SwiftUI. It is
 [Jazz Scales for Android](https://github.com/gkthiruvathukal/jazz-scales-android) and the
 [web app](https://jazz-scales.gkt.sh/).
 
-> **Status: early development.** The music logic is written and tested; there is no app to run yet. See [docs/PLAN.md](docs/PLAN.md) and
+> **Status: early development.** The app shows scales as notation. It does not play sound yet. See [docs/PLAN.md](docs/PLAN.md) and
 > [TODO.md](TODO.md).
+
+| Two staff lines, light | One staff line, dark |
+| --- | --- |
+| <img src="docs/screenshots/main-light.png" width="300" alt="C major scale in steps on two staff lines"> | <img src="docs/screenshots/one-line-dark.png" width="300" alt="D-flat altered scale in sevenths on one staff line, dark theme"> |
+
+## Build
+
+Needs Xcode and [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`).
+
+```sh
+xcodegen
+open JazzScales.xcodeproj
+```
+
+To run on a device, put `DEVELOPMENT_TEAM = <your team ID>` in `Local.xcconfig`.
 
 ## Overview
 
-Planned design. Only `JazzCore` is built so far; see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+Planned design. `JazzCore` and the notation screen are built; the player is not; see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ```mermaid
 flowchart LR

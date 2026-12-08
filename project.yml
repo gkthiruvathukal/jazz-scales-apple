@@ -1,0 +1,40 @@
+# The Xcode project is generated from this file: run `xcodegen`. Don't edit JazzScales.xcodeproj.
+name: JazzScales
+options:
+  deploymentTarget:
+    iOS: "17.0"
+packages:
+  JazzCore:
+    path: JazzCore
+configFiles:
+  Debug: Signing.xcconfig
+  Release: Signing.xcconfig
+targets:
+  JazzScales:
+    type: application
+    platform: iOS
+    sources:
+      - path: JazzScales/App
+      - path: JazzScales/Resources/scales.json
+      - path: JazzScales/Resources/Bravura.otf
+      - path: JazzScales/Resources/Bravura-OFL.txt
+        buildPhase: resources
+      - path: JazzScales/Resources/piano
+        type: folder
+    dependencies:
+      - package: JazzCore
+    info:
+      path: JazzScales/Info.plist
+      properties:
+        CFBundleDisplayName: Jazz Scales
+        CFBundleShortVersionString: "0.1.0"
+        CFBundleVersion: "1"
+        UIAppFonts: [Bravura.otf]
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.gkt.jazzscales
+        SWIFT_VERSION: "6.0"
+        TARGETED_DEVICE_FAMILY: "1,2"

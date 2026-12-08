@@ -1,6 +1,6 @@
 # Architecture
 
-Only the music logic (`JazzCore`) exists so far. There is no app, screen or audio yet.
+The music logic (`JazzCore`) and a notation screen exist. There is no audio yet.
 
 ## What exists: `JazzCore`
 
@@ -47,7 +47,20 @@ classDiagram
 | `Swing.swift` | Swing feels, eighth-note timing and velocity |
 | `ScaleGroups.swift` | Scale families |
 
-## Proposed app design (not built)
+## What exists: the app (`JazzScales/App`)
+
+```mermaid
+flowchart LR
+    json[("scales.json")] --> app["JazzScalesApp<br>loads the data"]
+    app --> view["ContentView<br>controls, saved settings, theme"]
+    view -- "chart and pattern" --> core["JazzCore<br>sequenceForChart"]
+    core -- "phrase" --> view
+    view -- "spelled notes and labels" --> staff["StaffView<br>Canvas and Bravura"]
+```
+
+The Xcode project is generated from `project.yml`. Choices are saved with `@AppStorage`.
+
+## Proposed app design (player not built)
 
 ```mermaid
 flowchart LR

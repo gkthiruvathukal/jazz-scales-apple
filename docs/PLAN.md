@@ -5,25 +5,21 @@
 - Native **Swift and SwiftUI**, following Apple's design conventions.
 - Its own folder and repository (`jazz-scales-ios`). No code is shared with Android; the two stay in
   step through the same `scales.json` and test cases.
-- **No paid Apple account for now.** Build and test in the Simulator and, with a free Apple ID, on the
-  author's own device (an install lasts about 7 days). Revisit when other people need the app: Apple
-  Developer Program ($99 a year), or a fee waiver, which requires Loyola to enroll as the organization.
+- **No paid Apple account yet.** Build and test in the Simulator and, with a free Apple ID, on the
+  author's own device (an install lasts about 7 days).
 - Parity target: **Android v0.1.1**.
 
-## Proposed, not yet confirmed
-
 - Bundle identifier `org.gkt.jazzscales`, as on Android.
-- Minimum iOS 17.
-- A local Swift package (`JazzCore`) for the music logic, so its tests run with `swift test` on the Mac
-  without a Simulator.
-- Generate the Xcode project from a text file with XcodeGen (needs `brew install xcodegen`), so project
-  changes can be reviewed.
+- Minimum **iOS 17**.
+- A local Swift package (`JazzCore`) for the music logic, so its tests run on the Mac.
+- The Xcode project is generated from `project.yml` with XcodeGen.
+- The author tests on their own iPhone (its iOS version is not yet noted).
+- For distribution, the author will join the Apple Developer Program or renew the Loyola membership.
 
 ## Open questions for the author
 
-1. Is there an iPhone (or iPad) to test on, and which iOS version?
-2. Are the proposals above acceptable?
-3. For later distribution: enroll personally, or ask Loyola?
+1. Which iOS version is the test iPhone running?
+2. For distribution: personal membership or Loyola's? Needed only at the distribution step.
 
 ## Order of work
 

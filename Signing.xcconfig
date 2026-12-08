@@ -1,0 +1,2 @@
+// Put your team in Local.xcconfig (not committed), e.g.  DEVELOPMENT_TEAM = ABCDE12345
+#include? "Local.xcconfig"
