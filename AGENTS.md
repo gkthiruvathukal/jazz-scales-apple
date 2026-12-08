@@ -6,9 +6,10 @@ original.
 
 ## Resume here (state as of 2026-12-07)
 
-**Built:** `JazzCore` (tests pass, including the 2,548 fixture cases) and a notation screen with key,
-scale, pattern, accidentals, staff lines and theme, checked in the Simulator. No audio, no GitHub
-repository, not yet run on a phone.
+**Built:** `JazzCore` with tests, the main screen, and Grand Piano playback with highlight, checked in
+the Simulator. Sound has not been judged by ear, and nothing has run on a phone. No GitHub repository.
+Debug builds accept `-autoplay`. Launch arguments such as `-key Db` override saved settings, so relaunch
+without them before handing the app to the author. Xcode 27 shows simulators in Device Hub.
 
 **When the author says "resume":**
 
@@ -17,7 +18,8 @@ repository, not yet run on a phone.
    environment notes below may be out of date.
 3. Say briefly where things stand, and ask the plan's open questions that are still unanswered, in plain
    language. Record the answers in the plan.
-4. Next piece of work: audio with the Grand Piano (Splendid), and the playback controls.
+4. Next piece of work: the author's feedback on the sound, then the other 16 instruments (a download:
+   ask first).
 
 **Keep this section current** at the end of each working session, so the next one can pick up from it.
 

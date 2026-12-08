@@ -24,8 +24,27 @@ struct ContentView: View {
     @AppStorage("accidentals") private var accidentals = Accidentals.auto
     @AppStorage("lines") private var lines = 2
     @AppStorage("theme") private var theme = Theme.system
+    @AppStorage("bpm") private var bpm = 96.0
+    @AppStorage("loop") private var loop = true
+    @AppStorage("feel") private var feelID = "straight"
+    @AppStorage("accent") private var accent = 20.0
+    @AppStorage("downbeat") private var downbeat = 100.0
+    @AppStorage("octave") private var octave = 0
+    @State private var player = Player()
+    @State private var tab = Tab.sound
+    @Environment(\.scenePhase) private var scenePhase
+
+    private enum Tab: String, CaseIterable {
+        case sound, feel, notation
+    }
 
     private var chart: Chart? { data.chart(key: key, scale: scale) }
+    private var feel: Feel { Feel.all.first { $0.id == feelID } ?? Feel.all[0] }
+    private var settings: PlaybackSettings {
+        PlaybackSettings(
+            bpm: Int(bpm), loop: loop, swingRatio: feel.ratio, accent: Int(accent), downbeat: Int(downbeat),
+            transpose: octave * 12)
+    }
     private var patternIndex: Int { IntervalPattern.all.firstIndex { $0.id == patternID } ?? 0 }
 
     var body: some View {
@@ -64,7 +83,8 @@ struct ContentView: View {
                         StaffView(
                             notes: phrase.notes.map { $0.spelled(accidentals) },
                             labels: phrase.labels,
-                            systems: lines
+                            systems: lines,
+                            playingIndex: player.playingIndex
                         )
                         .padding(12)
                         .background(.background.secondary, in: RoundedRectangle(cornerRadius: 12))
@@ -72,23 +92,27 @@ struct ContentView: View {
                         Text("No chart for \(key) \(scale)")
                     }
 
-                    LabeledContent("Accidentals") {
-                        Picker("Accidentals", selection: $accidentals) {
-                            ForEach(Accidentals.allCases, id: \.self) { Text($0.label) }
-                        }
-                        .pickerStyle(.segmented)
-                        .fixedSize()
+                    HStack(spacing: 12) {
+                        Text("\(Int(bpm)) BPM").monospacedDigit().frame(width: 80, alignment: .leading)
+                        Slider(value: $bpm, in: 40...240, step: 1)
+                            .accessibilityLabel("Tempo")
+                        Toggle("Loop", isOn: $loop).fixedSize()
                     }
-                    LabeledContent("Staff lines") {
-                        Picker("Staff lines", selection: $lines) {
-                            ForEach([1, 2], id: \.self) { Text("\($0)") }
-                        }
-                        .pickerStyle(.segmented)
-                        .fixedSize()
+
+                    Picker("Options", selection: $tab) {
+                        ForEach(Tab.allCases, id: \.self) { Text($0.rawValue.capitalized) }
+                    }
+                    .pickerStyle(.segmented)
+
+                    switch tab {
+                    case .sound: soundControls
+                    case .feel: feelControls
+                    case .notation: notationControls
                     }
                 }
                 .padding(.horizontal)
             }
+            .safeAreaInset(edge: .bottom) { transport }
             // The chord that matches the scale; the app name isn't needed on screen.
             .navigationTitle(chart?.prettyChord ?? "Jazz Scales")
             .navigationBarTitleDisplayMode(.inline)
@@ -105,6 +129,98 @@ struct ContentView: View {
             }
         }
         .onChange(of: theme, initial: true) { applyTheme() }
+        .task {
+            await player.load()
+            #if DEBUG
+            if ProcessInfo.processInfo.arguments.contains("-autoplay") { playOrPause() }
+            #endif
+        }
+        .onChange(of: settings, initial: true) { player.settings = settings }
+        // A different phrase starts over.
+        .onChange(of: [key, scale, patternID]) { player.stop() }
+        .onChange(of: scenePhase) {
+            if scenePhase == .background { player.pause() }
+        }
+    }
+
+    private var transport: some View {
+        VStack(spacing: 8) {
+            if case .failed(let message) = player.state {
+                Text(message).foregroundStyle(.red)
+            }
+            HStack(spacing: 16) {
+                if player.state == .playing || player.state == .paused {
+                    Button("Stop", systemImage: "stop.fill") { player.stop() }
+                        .buttonStyle(.bordered)
+                }
+                Button(action: playOrPause) {
+                    switch player.state {
+                    case .loading:
+                        HStack {
+                            ProgressView()
+                            Text("Loading…")
+                        }
+                    case .playing: Label("Pause", systemImage: "pause.fill")
+                    case .paused: Label("Resume", systemImage: "play.fill")
+                    case .stopped, .failed: Label("Play", systemImage: "play.fill")
+                    }
+                }
+                .buttonStyle(.borderedProminent)
+                .disabled(player.state != .stopped && player.state != .playing && player.state != .paused)
+            }
+            .controlSize(.large)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 8)
+        .background(.bar)
+    }
+
+    private func playOrPause() {
+        switch player.state {
+        case .playing: player.pause()
+        case .paused: player.resume()
+        case .stopped:
+            if let chart { player.play(sequenceForChart(chart, patternID: patternID).notes.map(\.midi)) }
+        case .loading, .failed: break
+        }
+    }
+
+    @ViewBuilder private var soundControls: some View {
+        LabeledContent("Instrument", value: "Grand Piano (Splendid)")
+        Stepper("Octave: \(octave > 0 ? "+" : "")\(octave)", value: $octave, in: -3...3)
+    }
+
+    @ViewBuilder private var feelControls: some View {
+        LabeledContent("Feel") {
+            Picker("Feel", selection: $feelID) {
+                ForEach(Feel.all) { Text($0.label).tag($0.id) }
+            }
+        }
+        LabeledContent("Off-beat accent: \(Int(accent))") {
+            Slider(value: $accent, in: 0...60, step: 1).accessibilityLabel("Off-beat accent")
+        }
+        .disabled(feel.ratio <= 1)
+        LabeledContent("Down-beat level: \(Int(downbeat))") {
+            Slider(value: $downbeat, in: 30...120, step: 1).accessibilityLabel("Down-beat level")
+        }
+        .disabled(feel.ratio <= 1)
+    }
+
+    @ViewBuilder private var notationControls: some View {
+        LabeledContent("Accidentals") {
+            Picker("Accidentals", selection: $accidentals) {
+                ForEach(Accidentals.allCases, id: \.self) { Text($0.label) }
+            }
+            .pickerStyle(.segmented)
+            .fixedSize()
+        }
+        LabeledContent("Staff lines") {
+            Picker("Staff lines", selection: $lines) {
+                ForEach([1, 2], id: \.self) { Text("\($0)") }
+            }
+            .pickerStyle(.segmented)
+            .fixedSize()
+        }
     }
 
     /// Set on the windows: `preferredColorScheme(nil)` does not reliably return to the system's choice.

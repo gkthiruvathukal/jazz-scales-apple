@@ -6,7 +6,8 @@ let package = Package(
     platforms: [.iOS(.v17), .macOS(.v14)],
     products: [.library(name: "JazzCore", targets: ["JazzCore"])],
     targets: [
-        .target(name: "JazzCore"),
+        .target(name: "CAtomics"),
+        .target(name: "JazzCore", dependencies: ["CAtomics"]),
         .testTarget(name: "JazzCoreTests", dependencies: ["JazzCore"]),
     ]
 )
