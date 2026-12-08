@@ -4,7 +4,7 @@ import SwiftUI
 private let title = "Jazz Scales Practice ∀"
 private let tagline = "See it. Hear it. In every key."
 private let copyright = "© 2026 George K. Thiruvathukal"
-private let repository = "https://github.com/gkthiruvathukal/jazz-scales-ios"
+private let repository = "https://github.com/gkthiruvathukal/jazz-scales-apple"
 private let sponsorURL = "https://github.com/sponsors/gkthiruvathukal"
 private let loyolaURL = "https://loyolauniversitychicago3.my.site.com/ascendportal/s/give?dsgt=CSFUND&appeal=26Y02"
 

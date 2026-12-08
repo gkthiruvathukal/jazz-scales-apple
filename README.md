@@ -1,5 +1,7 @@
 # Jazz Scales for iOS
 
+[![Build](https://github.com/gkthiruvathukal/jazz-scales-apple/actions/workflows/build.yml/badge.svg)](https://github.com/gkthiruvathukal/jazz-scales-apple/actions/workflows/build.yml)
+
 A native iOS app for practicing jazz scales, written in Swift and SwiftUI. It is the iOS counterpart of
 [Jazz Scales for Android](https://github.com/gkthiruvathukal/jazz-scales-android) and the
 [web app](https://jazz-scales.gkt.sh/).
@@ -71,6 +73,8 @@ flowchart LR
 ```sh
 swift test --package-path JazzCore
 ```
+
+[GitHub Actions](.github/workflows/build.yml) runs the tests and builds the app on every push and pull request.
 
 ## License
 

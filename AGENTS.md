@@ -7,7 +7,8 @@ original.
 ## Resume here (state as of 2026-12-07)
 
 **Built:** all of Android v0.1.1's features, checked mostly in the Simulator. The author liked the piano
-there. Not yet run on a phone; no GitHub repository or CI (About links to the future repository). The
+there. Not yet run on a phone. The public repository is `gkthiruvathukal/jazz-scales-apple` (the local folder
+is still `jazz-scales-ios`), with a build-and-test workflow. The
 author wants a working app before any thought about donation links and App Review.
 Debug builds accept `-autoplay` and `-about`. Launch arguments such as `-key Db` override saved settings,
 so relaunch without them before handing the app to the author. Xcode 27 shows simulators in Device Hub.

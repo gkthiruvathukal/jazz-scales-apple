@@ -7,7 +7,7 @@ Order and reasoning are in [docs/PLAN.md](docs/PLAN.md). Parity target: Android 
 - [x] Install an iOS Simulator runtime
 - [x] `JazzCore` Swift package
 - [x] Xcode project
-- [ ] Create the GitHub repository (with the author's OK) and CI
+- [x] Create the GitHub repository and CI
 
 ## Music logic
 - [x] Load `scales.json`
