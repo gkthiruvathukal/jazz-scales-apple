@@ -5,14 +5,15 @@ Order and reasoning are in [docs/PLAN.md](docs/PLAN.md). Parity target: Android 
 ## Setup
 - [ ] Answer the open questions in the plan
 - [ ] Install an iOS Simulator runtime
-- [ ] Xcode project and `JazzCore` Swift package
+- [x] `JazzCore` Swift package
+- [ ] Xcode project
 - [ ] Create the GitHub repository (with the author's OK) and CI
 
 ## Music logic
-- [ ] Load `scales.json`
-- [ ] Interval patterns (Steps … Sevenths), passing all 2,548 fixture cases
-- [ ] Swing: six feels, off-beat accent (0–60, default 20), down-beat level (30–120, default 100)
-- [ ] Scale families, chord symbol display, accidentals (Auto / Sharps / Flats)
+- [x] Load `scales.json`
+- [x] Interval patterns (Steps … Sevenths), passing all 2,548 fixture cases
+- [x] Swing: six feels, off-beat accent (0–60, default 20), down-beat level (30–120, default 100)
+- [x] Scale families, chord symbol display, accidentals (Auto / Sharps / Flats)
 
 ## Screen
 - [ ] Key, scale (grouped) and interval pattern controls

@@ -6,8 +6,9 @@ original.
 
 ## Resume here (state as of 2026-12-07)
 
-**Nothing is built yet.** This folder holds the plan, instructions, data and sounds. There is no Xcode
-project, no Swift code, and no GitHub repository.
+**Built:** the `JazzCore` Swift package (data loading, `sequenceForChart`, swing, scale families), with
+all tests passing, including the 2,548 fixture cases. There is no Xcode project, app code or GitHub
+repository.
 
 **When the author says "resume":**
 
@@ -16,9 +17,8 @@ project, no Swift code, and no GitHub repository.
    environment notes below may be out of date.
 3. Say briefly where things stand, and ask the plan's open questions that are still unanswered, in plain
    language. Record the answers in the plan.
-4. Next piece of work: the `JazzCore` Swift package (data loading, `sequenceForChart`, swing) with tests
-   against the fixtures. It needs no Simulator, downloads or new tools, so it need not wait for the
-   answers about those.
+4. Next piece of work: the Xcode project and the notation screen. This needs the answers about the
+   proposals, XcodeGen and a Simulator runtime.
 
 **Keep this section current** at the end of each working session, so the next one can pick up from it.
 
