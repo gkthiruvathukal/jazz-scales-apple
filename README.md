@@ -47,6 +47,17 @@ open JazzScales.xcodeproj
 
 To run on a device, put `DEVELOPMENT_TEAM = <your team ID>` in `Local.xcconfig`.
 
+## Demo video
+
+```sh
+brew install ffmpeg
+tools/make-demo-video.py           # about 2.5 minutes; --quick for a 30-second check
+```
+
+It records a scripted tour in the Simulator, with the app's own audio, and writes
+`build/demo/jazz-scales-demo.mp4`. The **Demo video** workflow does the same on GitHub: run it from the
+Actions tab and download the `demo-video` artifact.
+
 ## Overview
 
 Details are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).

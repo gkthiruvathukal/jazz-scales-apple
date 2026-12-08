@@ -12,6 +12,9 @@ struct JazzScalesApp: App {
     var body: some Scene {
         WindowGroup {
             IntroGate { ContentView(data: data) }
+                #if DEBUG
+                .task { await runDemo() }
+                #endif
         }
     }
 }

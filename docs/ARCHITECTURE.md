@@ -66,6 +66,12 @@ flowchart LR
 
 The Xcode project is generated from `project.yml`. Choices are saved with `@AppStorage`.
 
+## Demo tour (debug builds)
+
+`Demo.swift` runs when launched with `-demo full` or `-demo quick`: it changes saved settings, sends
+screen commands by notification, and records the mixer output. `tools/make-demo-video.py` records the
+Simulator screen at the same time and combines the two.
+
 ## Playback
 
 `Player` (main actor) owns `AVAudioEngine`. It keeps the two most recently used instruments in memory. Each Play makes a new `Sequencer` and `AVAudioSourceNode`.

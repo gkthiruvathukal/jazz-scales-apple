@@ -1,0 +1,27 @@
+name: Demo video
+
+on:
+  workflow_dispatch:
+    inputs:
+      quick:
+        description: "Short test tour (about 30 seconds)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  video:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - run: brew install xcodegen ffmpeg
+      - name: Record the tour
+        run: tools/make-demo-video.py ${{ inputs.quick && '--quick' || '' }}
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: demo-video
+          path: build/demo/jazz-scales-demo.mp4

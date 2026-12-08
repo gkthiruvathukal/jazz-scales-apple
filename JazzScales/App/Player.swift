@@ -30,6 +30,9 @@ final class Player {
 
     /// Makes `instrument` ready to play, keeping the two most recently used in memory.
     func load(_ instrument: Instrument) async {
+        #if DEBUG
+        if observers.isEmpty, DemoCapture.mode != nil { DemoCapture.shared.install(engine) }
+        #endif
         observeAudioSession()
         stop()
         self.instrument = instrument

@@ -32,6 +32,7 @@ struct ContentView: View {
     @AppStorage("octave") private var octave = 0
     @AppStorage("instrument") private var instrumentID = Instrument.pianoID
     @State private var showAbout = false
+    @State private var demoCaption = ""
     @State private var player = Player()
     @State private var tab = Tab.sound
     @Environment(\.scenePhase) private var scenePhase
@@ -115,7 +116,19 @@ struct ContentView: View {
                 }
                 .padding(.horizontal)
             }
-            .safeAreaInset(edge: .bottom) { transport }
+            .safeAreaInset(edge: .bottom) {
+                VStack(spacing: 4) {
+                    if !demoCaption.isEmpty {
+                        Text(demoCaption).font(.headline).foregroundStyle(.black)
+                            .padding(.horizontal, 16).padding(.vertical, 8)
+                            .background(.yellow, in: Capsule())
+                    }
+                    transport
+                }
+            }
+            #if DEBUG
+            .onReceive(NotificationCenter.default.publisher(for: .demo)) { runDemoCommand($0) }
+            #endif
             // The chord that matches the scale; the app name isn't needed on screen.
             .navigationTitle(chart?.prettyChord ?? "Jazz Scales")
             .navigationBarTitleDisplayMode(.inline)
@@ -152,6 +165,20 @@ struct ContentView: View {
             if scenePhase == .background { player.pause() }
         }
     }
+
+    #if DEBUG
+    private func runDemoCommand(_ command: Notification) {
+        let value = command.userInfo?["value"] as? String ?? ""
+        switch command.object as? String {
+        case "play": playOrPause()
+        case "stop": player.stop()
+        case "caption": demoCaption = value
+        case "tab": tab = Tab(rawValue: value) ?? .sound
+        case "about": showAbout = value == "show"
+        default: break
+        }
+    }
+    #endif
 
     private var transport: some View {
         VStack(spacing: 8) {
