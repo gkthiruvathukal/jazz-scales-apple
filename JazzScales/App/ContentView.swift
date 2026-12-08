@@ -128,6 +128,7 @@ struct ContentView: View {
             }
             #if DEBUG
             .onReceive(NotificationCenter.default.publisher(for: .demo)) { runDemoCommand($0) }
+            .onChange(of: player.state, initial: true) { DemoStatus.loading = player.state == .loading }
             #endif
             // The chord that matches the scale; the app name isn't needed on screen.
             .navigationTitle(chart?.prettyChord ?? "Jazz Scales")

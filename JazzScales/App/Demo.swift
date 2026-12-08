@@ -6,6 +6,12 @@ import SwiftUI
 
 extension Notification.Name { static let demo = Notification.Name("demo") }
 
+/// Lets the tour wait for a sound to load, which can take a long time on a slow build machine.
+@MainActor
+enum DemoStatus {
+    static var loading = true
+}
+
 /// Keeps every buffer the app sends to the output, stamped with when it plays.
 final class DemoCapture: @unchecked Sendable {
     static let shared = DemoCapture()
@@ -54,7 +60,14 @@ func runDemo() async {
     func send(_ c: String, _ value: String = "") {
         NotificationCenter.default.post(name: .demo, object: c, userInfo: ["value": value])
     }
-    func play(_ s: Double) async { send("play"); await wait(s) }
+    func ready() async {
+        for _ in 0..<600 where DemoStatus.loading { await wait(0.2) }  // two minutes at most
+    }
+    func play(_ s: Double) async {
+        await ready()
+        send("play")
+        await wait(s)
+    }
     func step(_ caption: String, _ values: [String: Any] = [:], settle: Double = 1.5) async {
         send("caption", caption)
         set(values)

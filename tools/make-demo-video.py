@@ -53,7 +53,7 @@ def main():
     run("xcodegen")
     run("xcodebuild", "-project", "JazzScales.xcodeproj", "-scheme", "JazzScales", "-configuration", "Debug",
         "-destination", f"id={udid}", "-derivedDataPath", str(work / "derived"),
-        f"PRODUCT_BUNDLE_IDENTIFIER={BUNDLE}", "build")
+        f"PRODUCT_BUNDLE_IDENTIFIER={BUNDLE}", "SWIFT_OPTIMIZATION_LEVEL=-O", "build")
     app = work / "derived/Build/Products/Debug-iphonesimulator/JazzScales.app"
 
     if device["state"] != "Booted":
