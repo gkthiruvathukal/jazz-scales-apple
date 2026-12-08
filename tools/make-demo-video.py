@@ -8,7 +8,7 @@ JazzScales/App/Demo.swift. The Simulator records the picture, the app records it
 and ffmpeg puts them together. It installs under a separate bundle id, so your settings are untouched.
 Fails if the result has no sound.
 """
-import argparse, json, re, shutil, signal, subprocess, sys, threading, time
+import argparse, json, os, re, shutil, signal, subprocess, sys, threading, time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -41,6 +41,9 @@ def main():
     for tool in ("xcodegen", "ffmpeg"):
         if not shutil.which(tool):
             sys.exit(f"{tool} is not installed: brew install {tool}")
+
+    # A sleeping Mac stalls the Simulator's audio, which crashes the app. Stay awake until we exit.
+    subprocess.Popen(["caffeinate", "-dimsu", "-w", str(os.getpid())])
 
     output = args.output.resolve()
     work = ROOT / "build/demo"
