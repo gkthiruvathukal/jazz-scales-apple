@@ -13,6 +13,10 @@ author wants a working app before any thought about donation links and App Revie
 Debug builds accept `-autoplay` and `-about`. Launch arguments such as `-key Db` override saved settings,
 so relaunch without them before handing the app to the author. Xcode 27 shows simulators in Device Hub.
 
+`tools/make-demo-video.py` records a demo with sound, locally or via the Demo video workflow (quick tour
+verified on GitHub 2026-12-08; the full tour has not run there). Local runs crashed with an audio `RPC
+timeout` while the Mac was dropping into sleep; confirm they work again with it awake.
+
 **When the author says "resume":**
 
 1. Read [docs/PLAN.md](docs/PLAN.md) (decisions, order of work, open questions) and [TODO.md](TODO.md).
