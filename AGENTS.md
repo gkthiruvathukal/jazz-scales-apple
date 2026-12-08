@@ -9,7 +9,18 @@ original.
 **Nothing is built yet.** This folder holds the plan, instructions, data and sounds. There is no Xcode
 project, no Swift code, and no GitHub repository.
 
-Start with [docs/PLAN.md](docs/PLAN.md) (decisions, order of work, open questions), then [TODO.md](TODO.md).
+**When the author says "resume":**
+
+1. Read [docs/PLAN.md](docs/PLAN.md) (decisions, order of work, open questions) and [TODO.md](TODO.md).
+2. Check `git status`, `git log --oneline`, `xcrun simctl list runtimes` and `which xcodegen`; the
+   environment notes below may be out of date.
+3. Say briefly where things stand, and ask the plan's open questions that are still unanswered, in plain
+   language. Record the answers in the plan.
+4. Next piece of work: the `JazzCore` Swift package (data loading, `sequenceForChart`, swing) with tests
+   against the fixtures. It needs no Simulator, downloads or new tools, so it need not wait for the
+   answers about those.
+
+**Keep this section current** at the end of each working session, so the next one can pick up from it.
 
 ## Working agreements
 
